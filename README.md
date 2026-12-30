@@ -83,6 +83,3 @@ By combining intelligent communication with connected operational workflows, the
 
 ---
 
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
