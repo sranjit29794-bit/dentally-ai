@@ -1,39 +1,88 @@
-# Base44 App — TanStack Start
+# [Your Product Name]
 
-A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
+### Intelligent Operations for Modern Healthcare Practices.
 
-## What is in the starter
+An AI-powered healthcare operations platform designed to transform how dental and healthcare practices manage patient communication, appointments, administrative workflows, and everyday operations.
 
-| Route | File |
-| --- | --- |
-| `/` | `src/routes/index.jsx` — a placeholder home page, replaced by the app's own |
+## Overview
 
-## Run locally
+Healthcare practices operate through a complex network of patient interactions and administrative responsibilities. From answering incoming calls and scheduling appointments to collecting patient information, managing follow-ups, and coordinating insurance-related processes, these activities demand significant time and resources.
 
-```bash
-npm ci
-base44 login   # one-time per machine
-base44 link    # one-time per clone
-base44 dev     # local backend + app together
-```
+Traditional workflows often rely on manual coordination and disconnected tools, making it difficult to maintain consistent communication and operational efficiency.
 
-## Build and publish
+**[Your Product Name]** brings these essential workflows together through an intelligent platform that combines AI-powered communication, workflow automation, and centralized practice management.
 
-```bash
-npm run build         # -> dist/client (assets) + dist/server (the Worker)
-base44 deploy         # or publish from the Base44 builder
-```
+The platform aims to reduce administrative overhead, improve patient engagement, and give healthcare teams a more organized way to manage their operations.
 
-There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
+## Platform Capabilities
 
-## How the pieces fit
+### AI-Powered Patient Communication
+An intelligent communication layer designed to support patient interactions through automated AI reception and outbound communication.
 
-- **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
-- **Server functions** (in `src/lib/server-fns.js`, created with the first one) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
-- **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
-- **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. Routes for callers without a Base44 login go under `src/routes/api/public-routes/`, the only prefix a Private app leaves open; one whose caller can prove itself (webhook, signed link) checks it with `verifyCaller` from `src/lib/auth-middleware.js`. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
-- **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
-- **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
-- **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
-- **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
-- **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
+- AI receptionist for handling routine patient inquiries.
+- Automated outbound patient communication.
+- Appointment reminders and follow-up interactions.
+- Patient engagement and re-engagement workflows.
+
+### Intelligent Appointment Management
+Simplifies appointment-related operations through centralized scheduling and communication workflows.
+
+- Appointment coordination and management.
+- Scheduling-related patient interactions.
+- Appointment reminders and follow-ups.
+- Organized appointment workflows.
+
+### Digital Patient Intake
+Streamlines the collection and organization of patient information.
+
+- Digital patient information collection.
+- Structured intake workflows.
+- Organized patient onboarding.
+- Reduced repetitive administrative processes.
+
+### Insurance Verification
+Supports insurance-related administrative workflows by organizing information and verification processes.
+
+- Insurance information collection.
+- Verification workflow management.
+- Organized insurance-related records.
+- Simplified administrative coordination.
+
+### Practice Analytics
+Provides a centralized view of operational activities to help practices better understand their workflows.
+
+- Operational activity monitoring.
+- Communication insights.
+- Workflow visibility.
+- Centralized practice dashboard.
+
+### Unified Practice Management
+Brings different operational capabilities into a single, coherent platform, reducing the need to manage disconnected workflows independently.
+
+## Design Philosophy
+
+The platform is built around three principles:
+
+- **Automation:** Reduce repetitive administrative work through intelligent workflows.
+- **Accessibility:** Make complex practice operations easier to understand and manage.
+- **Connected Experience:** Bring communication, patient workflows, and operational insights into one unified environment.
+
+## Intended Users
+
+- Dental clinics and practices.
+- Independent healthcare providers.
+- Multi-location healthcare practices.
+- Front-desk and administrative teams.
+- Healthcare organizations seeking to streamline patient operations.
+
+## Vision
+
+We envision a healthcare environment where administrative complexity does not get in the way of patient care.
+
+By combining intelligent communication with connected operational workflows, the platform aims to help healthcare practices operate more efficiently while delivering a smoother patient experience.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
