@@ -1,0 +1,133 @@
+{
+  "name": "Call",
+  "type": "object",
+  "properties": {
+    "caller_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ],
+      "default": "inbound"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "intent": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "booked",
+        "resolved",
+        "escalated",
+        "missed",
+        "voicemail"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "red",
+        "gray"
+      ],
+      "default": "resolved"
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "next_steps": {
+      "type": "string"
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "caller_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

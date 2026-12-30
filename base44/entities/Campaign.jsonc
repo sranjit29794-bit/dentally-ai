@@ -1,0 +1,139 @@
+{
+  "name": "Campaign",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Hygiene recall",
+        "Unscheduled treatment",
+        "Appointment reminder",
+        "Missed appointment recovery",
+        "Inactive patient reactivation",
+        "Treatment plan follow-up"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "blue",
+        "red",
+        "gray",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "running",
+        "paused",
+        "completed"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow",
+        "blue"
+      ],
+      "default": "draft"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "AI call",
+        "SMS",
+        "Email"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple"
+      ],
+      "default": "AI call"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "audience_count": {
+      "type": "number",
+      "default": 0
+    },
+    "contacted_count": {
+      "type": "number",
+      "default": 0
+    },
+    "responded_count": {
+      "type": "number",
+      "default": 0
+    },
+    "booked_count": {
+      "type": "number",
+      "default": 0
+    },
+    "message": {
+      "type": "string"
+    },
+    "scheduled_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
